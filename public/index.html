@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monthly Reports Portal - demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Monthly Reports Portal <span class="tag">demo</span></div>
+    <div id="who" class="who hidden">
+      <span id="who-text"></span>
+      <button id="signout" class="link">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <!-- Signed out -->
+    <section id="view-signin" class="card narrow hidden">
+      <h1>Sign in</h1>
+      <form id="form-signin">
+        <label>Email <input type="email" name="email" autocomplete="username" required></label>
+        <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+        <button type="submit">Sign in</button>
+      </form>
+      <button id="show-forgot" class="link">Forgot your password?</button>
+      <div class="demo-box">
+        <strong>Demo accounts</strong> (password: <code>DemoPass!2026</code>)
+        <ul>
+          <li><code>admin@harbourlane.example</code> - Harbour Lane Bakery, company admin</li>
+          <li><code>staff@harbourlane.example</code> - Harbour Lane Bakery, member</li>
+          <li><code>admin@copperfield.example</code> - Copperfield Joinery, company admin</li>
+          <li><code>owner@reports-demo.example</code> - the accountant who loads figures</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="view-forgot" class="card narrow hidden">
+      <h1>Reset your password</h1>
+      <p>We'll email you a link to choose a new password.</p>
+      <form id="form-forgot">
+        <label>Email <input type="email" name="email" required></label>
+        <button type="submit">Send reset link</button>
+      </form>
+      <button class="link back-to-signin">Back to sign in</button>
+    </section>
+
+    <section id="view-newpass" class="card narrow hidden">
+      <h1>Choose a new password</h1>
+      <form id="form-newpass">
+        <label>New password <input type="password" name="password" minlength="10" autocomplete="new-password" required></label>
+        <button type="submit">Save password</button>
+      </form>
+    </section>
+
+    <section id="view-mfa" class="card narrow hidden">
+      <h1>2-step login</h1>
+      <p>Enter the 6-digit code from your authenticator app.</p>
+      <form id="form-mfa">
+        <label>Code <input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+        <button type="submit">Verify</button>
+      </form>
+      <button class="link signout-inline">Sign out</button>
+    </section>
+
+    <!-- Signed in -->
+    <section id="view-app" class="hidden">
+      <nav class="tabs" id="tabs"></nav>
+
+      <div id="tab-report" class="tab hidden">
+        <div id="report"></div>
+      </div>
+
+      <div id="tab-saved" class="tab hidden">
+        <div class="card">
+          <h2>Saved reports</h2>
+          <p class="muted">Saved on the server, so they're there on any computer you sign in from.</p>
+          <table class="list"><thead><tr><th>Title</th><th>Figures as at</th><th>Saved</th><th></th></tr></thead>
+            <tbody id="saved-list"></tbody></table>
+        </div>
+        <div id="saved-view"></div>
+      </div>
+
+      <div id="tab-users" class="tab hidden">
+        <div class="card">
+          <h2>Users in <span id="users-company"></span></h2>
+          <table class="list"><thead><tr><th>Email</th><th>Role</th><th></th></tr></thead>
+            <tbody id="users-list"></tbody></table>
+        </div>
+        <div class="card">
+          <h3>Add a user</h3>
+          <form id="form-adduser" class="row">
+            <label>Email <input type="email" name="email" required></label>
+            <label>Role
+              <select name="role"><option value="member">Member</option><option value="admin">Admin</option></select>
+            </label>
+            <button type="submit">Add user</button>
+          </form>
+          <div id="newuser-result" class="notice hidden"></div>
+        </div>
+      </div>
+
+      <div id="tab-security" class="tab hidden">
+        <div class="card">
+          <h2>Security</h2>
+          <div id="mfa-status"></div>
+          <div id="mfa-enroll" class="hidden">
+            <p>Scan this QR code with an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password...), then enter the code it shows.</p>
+            <img id="mfa-qr" alt="QR code for your authenticator app" width="180" height="180">
+            <p class="muted">Can't scan? Enter this key: <code id="mfa-secret"></code></p>
+            <form id="form-mfa-enroll" class="row">
+              <label>Code <input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label>
+              <button type="submit">Turn on 2-step login</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-load" class="tab hidden">
+        <div class="card">
+          <h2>Load monthly figures</h2>
+          <p class="muted">Upload a CSV with the columns <code>section,line,amount</code>.
+            Sections: income, cost_of_sales, expenses, assets, liabilities, equity, debtors, creditors.
+            <a href="/sample-figures.csv" download>Download a sample file</a>.</p>
+          <form id="form-load">
+            <label>Client <select name="company_id" id="load-company" required></select></label>
+            <label>Figures as at <input type="date" name="as_at" required></label>
+            <label>CSV file <input type="file" name="file" accept=".csv,text/csv" required></label>
+            <div id="load-preview" class="muted"></div>
+            <button type="submit">Load figures</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Latest figures per client</h3>
+          <table class="list"><thead><tr><th>Client</th><th>Figures as at</th><th>Loaded</th></tr></thead>
+            <tbody id="load-status"></tbody></table>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

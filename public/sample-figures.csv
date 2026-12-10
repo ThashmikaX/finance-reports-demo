@@ -1,0 +1,29 @@
+section,line,amount
+income,Shop sales,48250
+income,Wholesale orders,21400
+income,Catering,6380
+cost_of_sales,Flour and ingredients,19870
+cost_of_sales,Packaging,2410
+cost_of_sales,Direct labour,14200
+expenses,Rent,4500
+expenses,Utilities,1860
+expenses,Staff (non-production),8300
+expenses,Marketing,950
+expenses,Insurance,620
+expenses,Accountancy,450
+expenses,Vehicle costs,1340
+assets,Bank account,38900
+assets,Equipment,62000
+assets,Stock,7450
+assets,Trade debtors,11280
+liabilities,Trade creditors,9640
+liabilities,VAT owed,6120
+liabilities,Equipment loan,24500
+equity,Share capital,10000
+equity,Retained earnings,69370
+debtors,Riverside Cafe,4820
+debtors,Old Mill Hotel,3910
+debtors,Greenway School,2550
+creditors,Westfield Flour Co,5280
+creditors,PackRight Supplies,2160
+creditors,Harbour Utilities,2200

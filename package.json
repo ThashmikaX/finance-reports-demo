@@ -1,0 +1,21 @@
+{
+  "name": "finance-reports-demo",
+  "private": true,
+  "type": "module",
+  "description": "Multi-company finance reports portal demo: Supabase logins with 2-step login, per-company data separation with Row Level Security, saved reports, server-side AI commentary with Claude.",
+  "scripts": {
+    "db:apply": "node --env-file=.env scripts/apply-schema.mjs",
+    "seed": "node --env-file=.env scripts/seed.mjs",
+    "test:isolation": "node --env-file=.env scripts/test-isolation.mjs",
+    "dev": "vercel dev",
+    "test:api": "node --env-file=.env scripts/test-api.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "pg": "^8.23.1"
+  }
+}
